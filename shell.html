@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#090e20">
+<title>Car Bowl Kick • Apex Motorpark</title>
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="cover.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<defs>
+<symbol id="pins" viewBox="0 0 52 48">
+ <g fill="currentColor"><path id="skittle" fill-rule="evenodd" d="M17 44C10 31 16 25 19 18C22 11 14 3 23 2C32 2 24 11 27 18C30 25 36 31 29 44ZM18.8 15H27V17H18.8ZM19 11H27V13H19Z"/>
+ <use href="#skittle" transform="translate(-13 8) rotate(-22 23 27) scale(.74 .84)"/>
+ <use href="#skittle" transform="translate(24 8) rotate(22 23 27) scale(.74 .84)"/></g>
+</symbol>
+<symbol id="goal" viewBox="0 0 52 48">
+ <path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" d="M7 5V29H45V5M26 29V44M17 44H35"/>
+ <g transform="rotate(30 26 13)" fill="currentColor"><rect x="19" y="4" width="14" height="18" rx="2"/><path d="M17 8h18v2H17zM17 16h18v2H17z"/></g>
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15 9l7 7m0-7-7 7" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4 0 1 1 6.6 3.6Q12 12.4 12 15M12 18V20" stroke="currentColor" stroke-width="2.5" fill="none"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor"/></symbol>
+<symbol id="flag" viewBox="0 0 40 24"><path fill="currentColor" d="M0 0h8v8H0zm16 0h8v8h-8zm16 0h8v8h-8zM8 8h8v8H8zm16 0h8v8h-8zM0 16h8v8H0zm16 0h8v8h-8zm16 0h8v8h-8z"/></symbol>
+</defs></svg>
+<canvas id="track" aria-label="3D arena" hidden></canvas>
+<main id="home">
+  <div class="keyart"></div>
+  <div class="brand"><svg><use href="#flag"/></svg>APEX MOTORPARK</div>
+  <section class="lobby">
+    <h1 aria-label="Car Bowl Kick"><span>CAR<i></i></span><span>BOWL</span><span>KICK</span></h1>
+    <div class="modes">
+      <button class="action fire" data-mode="bowl"><svg><use href="#pins"/></svg>Car Bowling<svg class="go"><use href="#arrow"/></svg></button>
+      <button class="action ice" data-mode="kick"><svg><use href="#goal"/></svg>Field Goals<svg class="go"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+  <div id="loading" hidden role="status">Getting the track ready…</div>
+</main>
+<div id="hud" hidden>
+ <div class="topStats"><div class="event"><svg><use id="eventIcon" href="#pins"/></svg><div><small id="round"></small><b id="detail"></b></div></div><div class="points"><small>Score</small><b id="score"></b></div></div>
+ <div id="notice"><b id="direction"></b><span id="aimInfo"></span></div>
+ <div id="readout"><b id="mph">0</b> MPH<div><i id="rpm"></i></div></div>
+ <div id="guide"></div>
+ <div id="hints"><span><kbd>W</kbd> Gas</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake</span><span id="rhint"><kbd>R</kbd> Reset</span></div>
+ <div id="touch"><button data-key="left" aria-label="Left">◀</button><button data-key="right" aria-label="Right">▶</button><div></div><button data-key="brake">Brake</button><button data-key="gas">Gas</button></div>
+</div>
+<div id="tools"><button id="audio" aria-label="Mute audio" title="Sound (M)"><svg><use href="#sound"/></svg></button><button id="context" aria-label="How to play" title="How to play"><svg><use href="#helpIcon"/></svg></button></div>
+<dialog id="panel" aria-labelledby="title">
+ <div id="eyebrow"></div><h2 id="title"></h2>
+ <div id="copy"></div>
+ <div id="choices"></div>
+</dialog>
+<script defer src="play.js"></script>
+</body></html>
